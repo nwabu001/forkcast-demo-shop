@@ -16,6 +16,8 @@ export function formatNaira(amount) {
  */
 export function splitBill(total, people) {
   if (!Number.isInteger(people) || people < 1) throw new RangeError('people must be a whole number of at least 1');
-  const share = roundNaira(total / people);
-  return Array.from({ length: people }, () => share);
+  const totalKobo = Math.round(total * 100);
+  const baseKobo = Math.floor(totalKobo / people);
+  const remainder = totalKobo % people;
+  return Array.from({ length: people }, (_, i) => (baseKobo + (i < remainder ? 1 : 0)) / 100);
 }
